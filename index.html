@@ -176,7 +176,7 @@ const show=k=>{
       if(!t&&!p||skip(t))continue;
       if(r.g==='体征'&&!t){v++;continue}
       const n=r.n.replace(/ (g|kg|℃|次\/分|mmHg)$/,'').replace('★ ','');
-      const val=t==='✓'?r.d:t||r.d,u=/ g$/.test(r.n)&&/\d$/.test(val)?'g':r.g==='补液'&&/^\d+$/.test(val)?'ml':'';
+      const val=t==='✓'?r.d:t||r.d,u=/:/.test(val)?'':/ g$/.test(r.n)&&/\d$/.test(val)?'g':r.g==='补液'&&/^\d+$/.test(val)?'ml':'';
       it.push(`<span class="${p?'todo':''}" style="background:${COL[r.g]};border-color:${p?'var(--ink)':'transparent'}">${esc(n)} ${esc(val+u)}${p?'':' ✓'}</span>`.replace(/^(不拌|没喂)$/.test(t)?' ✓':'\0',''));
     }
     const td=it.filter(x=>x.includes('class="todo"')).map(x=>x.replace(/<[^>]+>/g,''));
