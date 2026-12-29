@@ -92,7 +92,7 @@ nav label:focus-within{outline:3px solid var(--blue)}
 #bytime,#bysheet{display:none}
 [data-v=time] #bytime,[data-v=item] #byitem,[data-v=sheet] #bysheet{display:block}
 #bytime,#byitem,#bysheet{background:#fff!important;padding-top:14px}
-#line li{grid-template-columns:62px minmax(0,1fr)}#line time{white-space:normal}
+#line li{grid-template-columns:62px minmax(0,1fr)}#line time{white-space:normal;word-break:keep-all}
 }
 </style>
 <main data-v="time">
@@ -182,7 +182,7 @@ const show=k=>{
     const td=it.filter(x=>x.includes('class="todo"')).map(x=>x.replace(/<[^>]+>/g,''));
     if(k===today&&!nx&&i>=ni&&td.length)nx=[h,td];
     if(v)it.unshift(`<span class="todo" style="border-color:var(--ink)">${h===7?'称体重':'量体征'}</span>`);
-    return it.length?`<li class="${k===today&&i===ni?'now':''}"><time class="${h>22||h<6?'n':''}">${h<6?'次日 ':''}${h}点</time><div>${it.join('')}</div></li>`:'';
+    return it.length?`<li class="${k===today&&i===ni?'now':''}"><time class="${h>22||h<6?'n':''}">${h<6?"次日 ":""}${h}点</time><div>${it.join('')}</div></li>`:'';
   }).join('');
   $('next').innerHTML=nx?`<b>接下来 ${nx[0]<6?'凌晨 ':''}${nx[0]}点</b><br>${nx[1].join('、')}`:'';
   let g='';$('items').innerHTML=['吃药','日常','补液','体征'].flatMap(x=>d.rows.filter(r=>r.g===x)).map(r=>{
